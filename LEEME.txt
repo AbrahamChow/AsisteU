@@ -42,19 +42,30 @@ App Android del alumno:
 
 
 ---------------------------------------------------------------------
-2. USAR EL EJECUTABLE (sin instalar Flutter)
+2. INSTALAR Y USAR (sin instalar nada más)
 ---------------------------------------------------------------------
 
-Carpeta "4. Ejecutable Windows":
+Opción A - Instalador (recomendada):
+  1) Ejecutar "Instalador - Grupo 2 - Asiste U.exe".
+  2) Seguir los pasos (Siguiente > Instalar). No pide permisos de
+     administrador ni internet.
+  3) Al terminar se abre AsisteU. Queda un acceso directo en el
+     escritorio y en el menú Inicio.
 
-  a) Instalar Python 3.10 o superior (https://www.python.org).
-     Durante la instalación marcar "Add python.exe to PATH".
-  b) Ejecutar UNA sola vez "Instalar motor facial.bat".
-     Necesita internet: descarga OpenCV y NumPy (unos 60 MB).
-  c) Abrir asisteu.exe.
+  El instalador ya trae todo lo necesario: la app, el motor de
+  reconocimiento facial con su propio Python (OpenCV y NumPy), los
+  modelos de rostros y las librerías de Visual C++.
+  Se instala en %LOCALAPPDATA%\Programs\AsisteU y se desinstala desde
+  Configuración > Aplicaciones > AsisteU.
 
-  No separar asisteu.exe de su carpeta: necesita "data", las .dll
-  y la carpeta "tools" que están a su lado.
+Opción B - Sin instalar (carpeta "4. Ejecutable Windows"):
+  Abrir asisteu.exe directamente. Trae lo mismo que el instalador.
+  No separar asisteu.exe de su carpeta: necesita "data", las .dll y
+  la carpeta "tools" que están a su lado.
+
+App Android:
+  Instalar "5. App Android\AsisteU-Alumno.apk" en el celular
+  (ver sección 4).
 
 
 ---------------------------------------------------------------------
@@ -94,6 +105,11 @@ Pasos, en una terminal dentro de la carpeta del proyecto:
 
   Los modelos del reconocimiento facial (tools\models\*.onnx) se
   descargan solos la primera vez que arranca el motor.
+
+  6) Instalador (Inno Setup 6): ver instrucciones al inicio de
+       instalador\asisteu.iss
+     y luego:
+       ISCC.exe instalador\asisteu.iss
 
 
 ---------------------------------------------------------------------
@@ -146,8 +162,10 @@ Pasos, en una terminal dentro de la carpeta del proyecto:
 ---------------------------------------------------------------------
 
   "El motor facial no respondió" / "No se encontró Python"
-      Ejecutar "Instalar motor facial.bat" (ejecutable) o el paso 1
-      de la sección 3 (código fuente). Cerrar y volver a abrir la app.
+      Con el instalador o la carpeta del ejecutable no debería pasar:
+      revisar que la carpeta tools\python esté completa (reinstalar).
+      Desde el código fuente: hacer el paso 1 de la sección 3.
+      Cerrar y volver a abrir la app.
 
   No aparece la cámara
       Revisar que ninguna otra app (Zoom, Teams, la cámara de

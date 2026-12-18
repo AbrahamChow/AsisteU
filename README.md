@@ -54,6 +54,10 @@ flutter build apk --release -t lib/movil/main_movil.dart
 
 En el menú inicial de la PC, el botón del celular muestra la dirección que se escribe en la app. El celular y la PC deben estar en la misma red Wi-Fi.
 
+### Instalador de Windows
+
+`instalador/asisteu.iss` (Inno Setup 6) genera un instalador que trae la app, el motor facial con un Python portátil (OpenCV y NumPy), los modelos y las librerías de Visual C++: la PC de destino no necesita instalar nada más. Las instrucciones para preparar los archivos están al inicio del script.
+
 ### Pruebas
 
 ```powershell

@@ -41,8 +41,16 @@ Future<String?> intentarLanzarServidorFacial(String baseUrl) async {
       [script, '--puerto', '$puerto'],
       workingDirectory: Directory(script).parent.parent.path,
       runInShell: false,
+      includeParentEnvironment: false,
       environment: {
-        ...Platform.environment,
+        // Sin PYTHONHOME ni PYTHONPATH de la PC: usaría otro Python.
+        for (final variable in Platform.environment.entries)
+          if (!const {
+            'PYTHONHOME',
+            'PYTHONPATH',
+          }.contains(variable.key.toUpperCase()))
+            variable.key: variable.value,
+        'PYTHONNOUSERSITE': '1',
         'PYTHONUTF8': '1',
         'PYTHONIOENCODING': 'utf-8',
       },
@@ -118,6 +126,13 @@ String? _buscarPython(String script) {
     '${Platform.pathSeparator}Scripts${Platform.pathSeparator}python.exe',
   );
   if (venv.existsSync()) return venv.path;
+
+  // Python portátil con OpenCV que trae el instalador (tools/python).
+  final incluido = File(
+    '${raiz.path}${Platform.pathSeparator}tools${Platform.pathSeparator}python'
+    '${Platform.pathSeparator}python.exe',
+  );
+  if (incluido.existsSync()) return incluido.path;
 
   final variable = Platform.environment['ASISTEU_PYTHON'];
   if (variable != null && File(variable).existsSync()) return variable;

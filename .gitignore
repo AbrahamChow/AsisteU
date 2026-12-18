@@ -58,3 +58,4 @@ entregables/
 graphify-out/
 *.apk
 .vscode/settings.json
+tools/python/
