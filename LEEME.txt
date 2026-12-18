@@ -1,0 +1,165 @@
+﻿=====================================================================
+  AsisteU - Sistema de asistencia académica universitaria
+  Universidad Tecnológica de los Andes, filial Cusco - 2026
+  Grupo 2 - Ingeniería de Software
+=====================================================================
+
+Integrantes:
+  - Abraham Loayza Mendoza
+  - Diego Lazo Ñaccha
+  - Mirelia Milagros Miranda Esquivel
+  - Juan Farith Tapia Ore
+  - Adrian Alexander Huarancca Checmapocco
+Docente: Mg. Moisés Roldán Medina
+
+Repositorio: https://github.com/AbrahamChow/AsisteU
+
+
+---------------------------------------------------------------------
+1. CREDENCIALES
+---------------------------------------------------------------------
+
+Administrador (app de escritorio):
+    Usuario:     admin
+    Contraseña:  admin
+
+  Al instalar, el sistema empieza vacío y solo existe este usuario.
+  Desde él se crean las carreras, los cursos, los horarios y las
+  personas (alumnos, docentes, personal administrativo, director y
+  seguridad).
+
+Personas registradas por el administrador:
+  - Si al registrarla se le pone una contraseña, puede ingresar al
+    sistema de escritorio con su código, DNI o correo.
+  - Si no se le pone contraseña, su contraseña es su DNI, pero no
+    puede entrar al sistema de escritorio hasta que el administrador
+    le habilite el acceso (menú Usuarios > Habilitar acceso).
+
+App Android del alumno:
+    Usuario:     código de alumno o DNI
+    Contraseña:  la que tenga; si nunca se le asignó, su DNI
+  Solo entran alumnos. Los demás roles usan la PC.
+
+
+---------------------------------------------------------------------
+2. USAR EL EJECUTABLE (sin instalar Flutter)
+---------------------------------------------------------------------
+
+Carpeta "4. Ejecutable Windows":
+
+  a) Instalar Python 3.10 o superior (https://www.python.org).
+     Durante la instalación marcar "Add python.exe to PATH".
+  b) Ejecutar UNA sola vez "Instalar motor facial.bat".
+     Necesita internet: descarga OpenCV y NumPy (unos 60 MB).
+  c) Abrir asisteu.exe.
+
+  No separar asisteu.exe de su carpeta: necesita "data", las .dll
+  y la carpeta "tools" que están a su lado.
+
+
+---------------------------------------------------------------------
+3. EJECUTAR EL CÓDIGO FUENTE
+---------------------------------------------------------------------
+
+Requisitos:
+  - Flutter 3.x (https://docs.flutter.dev/get-started/install)
+  - Visual Studio 2022 con "Desarrollo para el escritorio con C++"
+    (para compilar la app de Windows)
+  - Python 3.10 o superior
+  - Android Studio o el Android SDK (solo para compilar el APK)
+
+Pasos, en una terminal dentro de la carpeta del proyecto:
+
+  1) Motor facial (una sola vez):
+       py -m venv tools\.venv
+       tools\.venv\Scripts\pip install -r tools\requirements.txt
+
+  2) Dependencias de Flutter:
+       flutter pub get
+
+  3) Ejecutar la app de escritorio:
+       flutter run -d windows
+     En VS Code: abrir la carpeta y presionar F5.
+
+  4) Pruebas automáticas:
+       flutter test
+
+  5) Compilar:
+       Ejecutable de Windows:
+         flutter build windows --release
+         (queda en build\windows\x64\runner\Release)
+       APK del alumno:
+         flutter build apk --release -t lib/movil/main_movil.dart
+         (queda en build\app\outputs\flutter-apk\app-release.apk)
+
+  Los modelos del reconocimiento facial (tools\models\*.onnx) se
+  descargan solos la primera vez que arranca el motor.
+
+
+---------------------------------------------------------------------
+4. CONECTAR LA APP ANDROID DEL ALUMNO
+---------------------------------------------------------------------
+
+  1) Instalar AsisteU-Alumno.apk en el celular (permitir la
+     instalación de apps de origen desconocido).
+  2) Abrir AsisteU en la PC. En el menú inicial, el botón con el
+     ícono de celular muestra la dirección de la PC (ej. 192.168.1.34).
+  3) Escribir esa dirección en la app y entrar con el código y la
+     contraseña del alumno.
+
+  - El celular y la PC deben estar en la misma red Wi-Fi. Si la red
+    de la universidad no los deja comunicarse, compartir internet
+    desde el celular (punto de acceso) y conectar la PC a él.
+  - La primera vez, Windows pregunta por el firewall: elegir
+    "Permitir" en redes privadas.
+  - La app solo consulta y envía justificaciones. La asistencia se
+    marca únicamente con el rostro en el kiosco.
+
+
+---------------------------------------------------------------------
+5. DATOS TÉCNICOS
+---------------------------------------------------------------------
+
+  Base de datos (SQLite):
+      %APPDATA%\pe.edu.utea\asisteu\asisteu.db
+  Fotos de visitantes y certificados:
+      %APPDATA%\pe.edu.utea\asisteu\visitantes
+      %APPDATA%\pe.edu.utea\asisteu\justificaciones
+  Rostros registrados:  tools\rostros
+
+  Puertos (solo en la PC del kiosco):
+      8765  motor de reconocimiento facial (solo local)
+      8780  servicio para la app Android (red local)
+
+  Estructura del código (MVC):
+      lib\models       datos y entidades
+      lib\controllers  reglas del sistema
+      lib\views        pantallas
+      lib\services     cámara, motor facial, base de datos y red
+      lib\movil        app Android del alumno
+      tools            motor facial en Python (face_server.py)
+      test             pruebas automáticas
+
+
+---------------------------------------------------------------------
+6. PROBLEMAS FRECUENTES
+---------------------------------------------------------------------
+
+  "El motor facial no respondió" / "No se encontró Python"
+      Ejecutar "Instalar motor facial.bat" (ejecutable) o el paso 1
+      de la sección 3 (código fuente). Cerrar y volver a abrir la app.
+
+  No aparece la cámara
+      Revisar que ninguna otra app (Zoom, Teams, la cámara de
+      Windows) la esté usando, y que Windows permita el acceso a la
+      cámara a las aplicaciones de escritorio.
+
+  El celular no conecta con la PC
+      Revisar que estén en la misma red, que la app AsisteU esté
+      abierta en la PC y que el firewall lo permita.
+
+  Dejar el sistema "de cero" para una demostración
+      En el menú inicial, botón con el ícono de advertencia. Borra
+      asistencias, justificaciones, ingresos, visitantes,
+      notificaciones y rostros; conserva personas, cursos, horarios y
+      matrículas. Antes guarda una copia de seguridad.
